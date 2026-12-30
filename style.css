@@ -216,3 +216,22 @@ dialog.reaction[open]{margin:0;padding:0;max-width:none;max-height:none;inset:0;
  @keyframes dropCard{from{opacity:0;translate:0 -40px;rotate:-12deg;scale:.89}}
 }
 .challenge{display:inline-block;margin-top:12px;font-size:14px;text-decoration:underline;text-underline-offset:4px}.tally b{margin-left:4px}
+
+.shell{min-height:100svh;display:flex;flex-direction:column}
+body:has(.game,.summary,.intro) .study{display:none}
+.study{padding:42px 0 64px;border-top:1px solid var(--line);width:100%;max-width:980px;margin:auto}
+.study p{max-width:760px;font-size:17px}
+.study h2{font-size:clamp(34px,5vw,56px);transform:none;margin-left:0}
+.study details{padding:18px 0;border-bottom:1px solid #ccc}
+.study summary{cursor:pointer}
+.study details p{margin:12px 0}
+.study a{text-decoration:underline;text-underline-offset:4px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:26px 0}
+.lessons a{border:1px solid #bbb;padding:22px;border-radius:14px;text-decoration:none;font-size:19px}
+.lessons small{display:block;color:#666;font-size:14px;margin-top:8px}
+.lessons a:hover{border-color:black;box-shadow:0 3px black}
+.guide{border:0;animation:none}
+.guide h1{font-size:clamp(38px,6vw,78px);margin-left:0}
+.guide table{border-collapse:collapse;width:100%;text-align:left}
+.guide td,.guide th{padding:12px 6px;border-bottom:1px solid #ccc}
+.guide .primary{max-width:355px;text-decoration:none;margin-top:28px}
