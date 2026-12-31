@@ -63,6 +63,13 @@ function drawPoster(canvas,img,tier,points,marks,url){
  }else label('✳','136px Arial',936,1260,'black','center')
 }
 function result(){
+ // Count one share intent per result, including the direct Telegram shortcut.
+ let shared=false
+ function shareIntent(){
+  if(shared)return
+  shared=true
+  trackGoal('share_click')
+ }
  active=false;stopClock()
  const points=score,previous=best
  best=Math.max(best,points);record();try{localStorage.looksBest=best}catch{}
@@ -82,6 +89,7 @@ function result(){
  const tg=link?'https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(msg):''
  if(tg){
   const telegram=document.createElement('a')
+  telegram.onclick=shareIntent
   telegram.href=tg;telegram.target='_blank';telegram.rel='noopener'
   telegram.textContent='Вызвать друга в Telegram ↗'
   telegram.className='challenge'
@@ -104,6 +112,7 @@ function result(){
    }
    save.onclick=download
    share.onclick=async()=>{
+    shareIntent()
     try{
      if(navigator.share&&navigator.canShare?.({files:[file]})){
       await navigator.share({files:[file],text:msg+(link?' '+link:'')})

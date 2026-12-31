@@ -131,7 +131,19 @@ function runClock(){
  tick(previous)
 }
 const clockMarkup='<div class="watch" id="dial" role="timer" aria-label="Время ответа" aria-live="off"><svg viewBox="0 0 42 46" aria-hidden="true"><path d="M17 3h8m-4 0v5m13 4 3-3"/><circle cx="21" cy="26" r="18"/><circle cx="21" cy="26" r="14" stroke-dasharray="1 6.33"/><path id="hand" d="M21 29V13"/><circle cx="21" cy="26" r="2" fill="currentColor"/></svg><time id="elapsed">00:00</time></div>'
+function trackGoal(name){
+ try { window.ym?.(116571379,'reachGoal',name) } catch {}
+}
+function trackFaceRate(event){
+ if(event.type==='auxclick' && event.button!==1)return
+ const link=event.target.closest?.('a[href]')
+ if(link?.hostname==='facerate.ru')trackGoal('facerate_click')
+}
+document.addEventListener('click',trackFaceRate,true)
+document.addEventListener('auxclick',trackFaceRate,true)
+
 function start(ids){
+ trackGoal('quiz_start')
  picks.length=0;n=score=0;active=true;round=ids||pickRound();prepareAudio()
  if(reducedMotion()||!laughFrame.naturalWidth)return question()
  playCue('larp')
@@ -232,6 +244,7 @@ answers.forEach(el=>el.onclick=async e=>{
  await reaction(win)
  if(!game.isConnected)return
  picks.push(Number(el.dataset.v))
+ if(picks.length===10)trackGoal('quiz_complete')
  score+=Number(win)
  el.classList.remove('picked')
  answers.forEach(btn=>{
