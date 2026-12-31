@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кантальный тильт глаз — что это и как определить наклон | LooksQuiz</title>
+<script>
+(function(m,e,t,r,i,k,a){
+  m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=Date.now();
+  k=e.createElement(t); a=e.getElementsByTagName(t)[0];
+  k.async=true; k.src=r; a.parentNode.insertBefore(k,a);
+})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=116571379','ym');
+ym(116571379,'init',{ssr:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true,webvisor:false});
+</script>
+<meta name="description" content="Что значит положительный, нейтральный и отрицательный кантальный тильт. Меняй угол на схеме глаза и проверь себя в квизе.">
+<link rel="canonical" href="https://looksquiz.ru/tilt/"><link rel="icon" href="../icon.svg"><link rel="stylesheet" href="../style.css"></head>
+<body>
+<noscript><img src="https://mc.yandex.ru/watch/116571379" width="1" height="1" style="position:absolute;left:-9999px" alt=""></noscript>
+<header><a class="logo" href="../"><i></i>LOOKSQUIZ</a><a href="../">К тесту →</a></header>
+
+<main class="study guide">
+<div class="tag">Разминка / 03</div>
+<h1>Кантальный тильт</h1>
+<p>Кантальный тильт (canthal tilt) — наклон линии между уголками глаза относительно горизонтали. Смотри от носа к виску. Если внешний уголок выше внутреннего, тильт положительный. Если ниже — отрицательный. На одной высоте — нейтральный.</p>
+<section class="tiltLab">
+<div class="row"><label for="degrees">Наклон</label><output for="degrees" id="reading">+6° · положительный</output></div>
+<svg viewBox="0 0 360 175" role="img" aria-label="Слева внутренний уголок глаза, справа внешний. Пунктир показывает горизонталь.">
+<g id="eye" transform="rotate(-6 62 100)">
+<path d="M62 100 Q166 6 298 100 Q181 170 62 100Z" fill="white"/>
+<clipPath id="lid"><path d="M62 100 Q166 6 298 100 Q181 170 62 100Z"/></clipPath>
+<g clip-path="url(#lid)"><circle cx="180" cy="93" r="44" fill="#ddd"/><circle cx="180" cy="93" r="22" fill="black"/><circle cx="169" cy="82" r="7" stroke="none" fill="white"/></g>
+<path d="M62 100 Q166 6 298 100" stroke-width="5"/>
+<path d="M62 100H298" stroke-width="1"/><circle cx="298" cy="100" r="5" fill="black"/>
+</g>
+<path d="M22 100H338" stroke-dasharray="4 5" stroke-width="1"/>
+<circle cx="62" cy="100" r="5" fill="black"/>
+<g stroke="none" fill="black" font-size="12" text-anchor="middle"><text x="62" y="158">К носу</text><text x="298" y="158">К виску</text></g>
+</svg>
+<input type="range" autocomplete="off" id="degrees" min="-10" max="10" value="6">
+<div class="row"><span>−10°</span><button id="zero">Выровнять · 0°</button><span>+10°</span></div>
+</section>
+<h2>Как читать фото</h2>
+<p>Возьми снимок анфас, где голова держится прямо. Найди точки, в которых сходятся веки. Проведи горизонталь через внутренний уголок и сравни с ней положение внешнего. Если голова наклонена к плечу, край кадра может сбить с толку.</p>
+<p>Это условная схема. Диапазон ползунка выбран для наглядности. Плюс и минус обозначают направление, по ним нельзя судить о привлекательности. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13830389/">Как измеряют угол в исследованиях ↗</a></p>
+<h2>Проверь себя</h2>
+<details><summary>Хвост брови поднят. Это положительный тильт?</summary><p>По брови не определить. Сравни высоту уголков глаза.</p></details>
+<details><summary>Что будет со знаком, если отразить фото по горизонтали?</summary><p>Знак сохранится. Направление по-прежнему читают от носа к виску.</p></details>
+<a class="primary" href="../#tilt">Лицо и ракурсы <strong>→</strong></a>
+<p><a href="../slang/">Словарь сленга ↗</a> · <a href="../tiers/">Тиры PSL ↗</a></p>
+</main>
+<script>
+const slider=document.getElementById('degrees')
+function update(){
+ const v=Number(slider.value)
+ document.getElementById('eye').setAttribute('transform','rotate('+(-v)+' 62 100)')
+ document.getElementById('reading').value=(v>0?'+':'')+v+'° · '+(v>0?'положительный':v<0?'отрицательный':'нейтральный')
+}
+slider.oninput=update
+window.addEventListener("pageshow",()=>requestAnimationFrame(update))
+document.getElementById('zero').onclick=()=>{slider.value=0;update()}
+update()
+</script></body></html>

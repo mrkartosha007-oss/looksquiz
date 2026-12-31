@@ -30,8 +30,24 @@ const bank=[
 ['Какая цепочка идёт от низкого тира к высокому?','LTN → MTN → HTN → CL','LTN → HTN → MTN → CL','MTN → LTN → HTN → CL','LTN → MTN → CL → HTN','Сначала low, mid и high tier normie. Дальше Chadlite.'],
 ['Один поставил 5 PSL, другой — 5/10. Они точно согласны?','Не факт, шкалы могут отличаться','Да, пятёрка всегда посередине','Да, если оба видели один снимок','Да, PSL всегда из десяти','На .org часто используют PSL до 8. Даже границы тиров в разных тредах расходятся.'],
 ['В этой таблице MTN — 4, HTN — 5, Chad — 7. Кто на шестёрке?','Chadlite','True Adam','High MTN','Low HTN','В этой версии PSL между HTN и Chad стоит Chadlite. Это одна из форумных таблиц.'],
-['Откуда взялись буквы PSL?','PUAHate, SlutHate, Lookism','Profile, Symmetry, Looks','Proportion, Structure, Length','Photo, Side, Lighting','В форумном словаре PSL расшифровывают через названия трёх площадок.']
+['Откуда взялись буквы PSL?','PUAHate, SlutHate, Lookism','Profile, Symmetry, Looks','Proportion, Structure, Length','Photo, Side, Lighting','В форумном словаре PSL расшифровывают через названия трёх площадок.'],
+['«Ростом он меня могает, по лицу ничья». Кто выше?','Тот, о ком пишут','Сам автор реплики','Они одного роста','Сравнили только лица','Могать можно по одному признаку. Здесь автор прямо признаёт преимущество другого в росте.'],
+['«В ридонли с зимы, сегодня первый пост». Что он делал до этого?','Читал молча','Писал под другим ником','Модерировал форум','Не заходил с зимы','Read-only буквально значит «только чтение». По числу постов не всегда поймёшь, давно ли человек в теме.'],
+['«Он между ЛТН и ХТН». Какой основной тир пропустили?','МТН','Чадлайт','Чад','Тру Адам','У normie три основные ступени. Между low и high стоит mid.'],
+['В комментах спорят, low HTN он или high MTN. В чём сошлись?','Он на границе двух тиров','Оба поставили HTN','Оба поставили MTN','Его оценили в CL','Low HTN — нижняя часть HTN, high MTN — верхняя часть соседнего тира.'],
+['В одной ветке тебе дали CL, в другой — чадлайт. Кто оценил выше?','Тир один и тот же','Тот, кто написал CL','Тот, кто написал чадлайт','Нужно знать рост','CL и чадлайт — две записи одного названия, Chadlite.'],
+['Пишут «минус тир на сайде». Если анфас CL, что поставили в профиль по таблице Looks-Max?','HTN','MTN','Chad','LTN','От Chadlite на одну ступень вниз — HTN.'],
+['«Из LTN сразу в HTN». Сколько переходов вверх по основным тирам?','Два','Один','Три','Ни одного','LTN → MTN → HTN. В цепочке три названия и два перехода.'],
+['Внешний уголок глаза ниже внутреннего. Что напишут в разборе?','Отрицательный тильт','Положительный тильт','Нулевой тильт','Высокий fWHR','Линия от носа к виску идёт вниз. Знак угла описывает направление.'],
+['На фото линия между уголками глаза горизонтальна. Какой тильт при ровном положении головы?','Нейтральный','Положительный','Отрицательный','Зависит от цвета глаз','Угол к горизонтали равен нулю. Это называют нейтральным тильтом.'],
+['На одном кадре голова завалена к плечу. Как сравнить тильт с другим кадром?','Сначала выровнять положение головы','Сравнить с краем фото как есть','Поднять контраст','Отзеркалить фото','Наклон головы меняет угол относительно края кадра. Для сравнения нужна общая горизонталь.']
 ]
+const topics=[
+ {key:'slang',name:'Сленг',hint:'Грей, ларп, фрауд и коуп',ids:[0,2,6,7,9,12,19,20,21,23,24,25,32,33]},
+ {key:'tiers',name:'Тиры PSL',hint:'От LTN до True Adam',ids:[5,14,18,26,27,28,29,30,31,34,35,36,37,38]},
+ {key:'tilt',name:'Лицо и ракурсы',hint:'Тильт, профиль и свет',ids:[1,3,4,8,10,11,13,15,16,17,22,39,40,41]}
+]
+let training
 const $=id=>document.getElementById(id),stage=$('stage'),modal=$('modal')
 let round=[],score=0,n=0,active=false,locked=false,audio,sound=true,best=0
 try{best=Number(localStorage.looksBest)||0}catch{}
@@ -92,19 +108,31 @@ function landing(){
 silence()
 stopClock()
 active=false
+training=topics.find(t=>location.hash==='#'+t.key)
 let ids=location.hash.slice(1).split('-').map(Number)
-let challenge=ids.length===10&&new Set(ids).size===10&&ids.every(i=>bank[i])
-stage.innerHTML='<div class="hero"><section><div class="tag">'+(challenge?'Вызов от друга':'Квиз по луксмаксингу')+'</div><h1>Шаришь или<br><span>ларпишь?</span></h1><p>«Во фронт HTN, на сайде MTN».<br>Перевод нужен?</p>'+primary(challenge?'Принять вызов':'Тест на грея')+'<div class="meta">10 вопросов<em></em>~ 2 минуты</div></section>'+pic+'</div>'
+let challenge=/^\d+(-\d+){9}$/.test(location.hash.slice(1))&&new Set(ids).size===10&&ids.every(i=>bank[i])
+stage.innerHTML='<div class="hero"><section><div class="tag">'+(challenge?'Вызов от друга':training?training.name:'Квиз по луксмаксингу')+'</div><h1>Шаришь или<br><span>ларпишь?</span></h1><p>'+(training?training.hint:'«Во фронт HTN, на сайде MTN».<br>Перевод нужен?')+'</p>'+primary(challenge?'Принять вызов':training?'Начать раунд':'Тест на грея')+'<div class="meta">10 вопросов<em></em>~ 2 минуты</div><button id="topics">Выбрать тему ↓</button></section>'+pic+'</div>'
 mountHead()
+$('topics').onclick=()=>{
+ popup('<h2>Выбери тему</h2><div class="modes">'+[...topics,{name:'Микс',hint:'Все три темы'}].map(t=>'<button>'+t.name+' <b>→</b><small>'+t.hint+'</small></button>').join('')+'</div>')
+ $('info').querySelectorAll('.modes button').forEach((btn,i)=>btn.onclick=()=>{modal.close();train(topics[i])})
+}
 $('go').onclick=()=>start(challenge?ids:null)
 }
 $('home').onclick=()=>{if(!active)return landing();popup('<h2>Выйти из квиза?</h2><p>Ответы этого раунда не сохранятся.</p>'+primary('Выйти','exit'));$('exit').onclick=()=>{modal.close();landing()}}
+function train(topic){
+ training=topic
+ history.replaceState(null,'',location.pathname+location.search+(topic?'#'+topic.key:''))
+ start()
+}
 function pickRound(){
- // Keep the original question IDs stable for previously shared links.
- const pick=pool=>pool[Math.floor(Math.random()*pool.length)]
- const core=[pick([20,21,23]),pick([8,12,14,19,22,24,25]),pick([26,27,28,29,30,31]),pick([1,3,4,15,16])]
- const rest=shuffle(bank.map((_,i)=>i).filter(i=>!core.includes(i)))
- return shuffle([...core,...rest.slice(0,6)])
+ // Exhaust unseen questions from the previous round first.
+ const fresh=pool=>{
+  const last=new Set(round)
+  return [...shuffle(pool.filter(i=>!last.has(i))),...shuffle(pool.filter(i=>last.has(i)))]
+ }
+ if(training)return fresh(training.ids).slice(0,10)
+ return shuffle(shuffle([...topics]).flatMap((t,i)=>fresh(t.ids).slice(0,i===0?4:3)))
 }
 function laughMouth(mouth,t){
   const open=(1-Math.cos(t/45))/2
@@ -143,6 +171,7 @@ document.addEventListener('click',trackFaceRate,true)
 document.addEventListener('auxclick',trackFaceRate,true)
 
 function start(ids){
+ window.scrollTo(0,0)
  trackGoal('quiz_start')
  picks.length=0;n=score=0;active=true;round=ids||pickRound();prepareAudio()
  if(reducedMotion()||!laughFrame.naturalWidth)return question()

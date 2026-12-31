@@ -84,6 +84,20 @@ function result(){
  window.scrollTo(0,0)
  const canvas=$('poster'),share=$('go'),save=$('save')
  share.disabled=save.disabled=true
+ const stats=topics.map(topic=>{
+  const indexes=round.map((id,i)=>topic.ids.includes(id)?i:-1).filter(i=>i>=0)
+  return {topic,total:indexes.length,hits:indexes.filter(i=>marks[i]).length}
+ }).filter(t=>t.total)
+ const breakdown=document.createElement('div')
+ breakdown.className='breakdown'
+ breakdown.innerHTML=stats.map(({topic,total,hits})=>'<div>'+topic.name+'<meter min="0" max="'+total+'" value="'+hits+'" aria-label="'+topic.name+'"></meter><b>'+hits+'/'+total+'</b></div>').join('')
+ const weak=stats.filter(t=>t.hits<t.total).sort((a,b)=>a.hits/a.total-b.hits/b.total)[0]
+ const practice=document.createElement('button')
+ practice.textContent=weak?'Подтянуть тему «'+weak.topic.name+'» →':'Сыграть микс →'
+ practice.onclick=()=>train(weak?.topic)
+ breakdown.append(practice)
+ $('shareNote').after(breakdown)
+ breakdown.insertAdjacentHTML('afterend','<a class="toRate" href="https://facerate.ru/?utm_source=looksquiz&amp;utm_medium=result" target="_blank" rel="noopener">Разбор лица по фото на FaceRate ↗</a>')
  $('again').onclick=()=>start()
  if(mistakes)$('review').onclick=()=>{popup('<h2>Разбор</h2>'+mistakes);modal.scrollTop=0}
  const tg=link?'https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(msg):''
